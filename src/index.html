@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GOXO CLOUD</title>
+<meta name="claude:search" content="Interactive UI preview of GOXO CLOUD, a futuristic cloud gaming desktop app concept. Browse a demo catalog of real game titles, search and filter by category, open game pages, and change graphics presets for the animated 3D neon-green background. Looks like a game launcher similar to GeForce NOW. Cloud streaming is not connected.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#050705;--panel:rgba(14,18,15,.72);--line:rgba(190,205,195,.14);--g:#39ff6a;--gd:#1fa845;--tx:#e8efe9;--mu:#8d9a91;--sv:#b9c4bc;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:400 14px/1.5 "Chakra Petch",system-ui,sans-serif;overflow:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+#tb{height:38px;display:flex;align-items:center;gap:10px;padding:0 0 0 14px;border-bottom:1px solid var(--line);background:rgba(5,7,5,.8);flex:none}
+#tb b{letter-spacing:.14em;font-weight:700}#tb b i{color:var(--g);font-style:normal}
+#tb .sp{flex:1}.wc{display:flex}.wc button{width:44px;height:38px;background:none;border:0;color:var(--sv);cursor:pointer}.wc button:hover{background:rgba(255,255,255,.08)}.wc button:last-child:hover{background:#c42b2b;color:#fff}
+#st{font-size:12px;color:var(--mu);padding-right:8px}
+#body{flex:1;display:flex;min-height:0}
+nav{width:210px;flex:none;padding:12px 8px;border-right:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);overflow-y:auto;transition:width .2s}
+nav.c{width:58px}nav.c span{display:none}
+nav a{display:flex;gap:12px;align-items:center;height:40px;padding:0 14px;border-radius:6px;color:var(--sv);text-decoration:none;position:relative;white-space:nowrap}
+nav a:hover{background:rgba(57,255,106,.07);color:#fff}
+nav a.on{color:var(--g);background:rgba(57,255,106,.1)}nav a.on:before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:3px;background:var(--g);border-radius:2px;box-shadow:0 0 10px var(--g)}
+nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+#tg{margin:4px 0 8px;background:none;border:1px solid var(--line);color:var(--mu);border-radius:6px;height:30px;width:100%;cursor:pointer}
+main{flex:1;overflow-y:auto;padding:24px 28px 40px;min-width:0}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:.02em}h2{font-size:18px;margin:28px 0 12px}p{color:var(--mu);margin:0 0 14px;max-width:62ch}
+.hero{border:1px solid var(--line);border-radius:10px;padding:36px;background:linear-gradient(100deg,rgba(5,7,5,.88) 35%,rgba(5,7,5,.2));min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.hero h1{font-size:46px;line-height:1.05;max-width:14ch}
+.btn{background:var(--g);color:#031207;border:0;border-radius:6px;height:40px;padding:0 22px;font:700 14px "Chakra Petch",sans-serif;cursor:pointer;box-shadow:0 0 18px rgba(57,255,106,.35)}
+.btn:hover{filter:brightness(1.12)}.btn.o{background:none;color:var(--tx);border:1px solid var(--line);box-shadow:none}.btn.o:hover{border-color:var(--g)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:none;border:1px solid var(--line);border-radius:8px;padding:0;text-align:left;color:inherit;cursor:pointer;overflow:hidden;font:inherit;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--g)}
+.cv{aspect-ratio:3/4;display:flex;align-items:flex-end;padding:10px;font-weight:700;font-size:16px;line-height:1.15;position:relative}
+.cv small{position:absolute;top:8px;left:10px;font-weight:400;font-size:11px;color:rgba(255,255,255,.7)}
+.ci{padding:8px 10px;font-size:12px;color:var(--mu);background:var(--panel)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--sv);border-radius:99px;padding:5px 14px;cursor:pointer;font:inherit}.chip.on{border-color:var(--g);color:var(--g)}
+input[type=search]{width:100%;max-width:420px;height:40px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--tx);padding:0 14px;font:inherit}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.pn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;backdrop-filter:blur(8px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.det{display:flex;gap:24px;flex-wrap:wrap}.det .cv{width:220px;aspect-ratio:3/4;border-radius:8px;flex:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0}dt{color:var(--mu)}dd{margin:0}
+.empty{text-align:center;padding:50px 20px;border:1px dashed var(--line);border-radius:10px}
+.tag{color:var(--g);font-size:12px}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#0d140f;border:1px solid var(--g);padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .25s;z-index:9;pointer-events:none}
+#toast.s{opacity:1}
+.gp{border-top:1px solid var(--line);margin-top:10px;padding:12px 14px 4px;font-size:12px;color:var(--mu)}nav.c .gp{padding:0;margin-top:8px}
+.card{position:relative;border-radius:6px}.card:hover,.card:focus-visible{transform:scale(1.03);box-shadow:0 14px 30px rgba(0,0,0,.65)}
+.card .ov{position:absolute;left:0;right:0;top:0;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:10px;background:linear-gradient(transparent 30%,rgba(0,0,0,.9));opacity:0;transition:opacity .18s}
+.card:hover .ov,.card:focus-within .ov,.card:focus .ov{opacity:1}
+.fv{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:var(--sv);cursor:pointer;z-index:2}.fv.on{color:var(--g)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mu);margin-right:6px}
+.btn.sm{height:30px;padding:0 14px;font-size:12px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}.rail .card{flex:none;width:168px;scroll-snap-align:start}
+.hero{position:relative;min-height:320px;border:0}.hero h1{font-size:54px;max-width:16ch}
+.dots{display:flex;gap:8px;margin-top:18px}.dt{width:26px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.25);cursor:pointer;padding:0}.dt.on{background:var(--g);box-shadow:0 0 8px var(--g)}
+.rw{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.rw .tag{color:var(--mu)}
+select{height:40px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--tx);padding:0 10px;font:inherit}
+.row input[type=search]{flex:1;min-width:200px}
+@media(max-width:700px){nav{width:58px}nav span{display:none}main{padding:16px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="app">
+ <div id="tb" data-tauri-drag-region><b>GOXO <i>CLOUD</i></b><span class="sp"></span><span id="st">Cloud not connected</span>
+  <div class="wc"><button aria-label="Minimize" data-w="min">&#8211;</button><button aria-label="Maximize" data-w="max">&#9633;</button><button aria-label="Close" data-w="x">&#10005;</button></div></div>
+ <div id="body"><nav id="nav"></nav><main id="view"></main></div>
+</div>
+<div id="toast" role="status"></div>
+<script src="./three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const G=`Elden Ring|RPG,Open World,Action|2022|FromSoftware
+Cyberpunk 2077|RPG,Open World,FPS|2020|CD PROJEKT RED
+The Witcher 3: Wild Hunt|RPG,Open World|2015|CD PROJEKT RED
+Counter-Strike 2|FPS,Multiplayer,Free to Play|2023|Valve
+Dota 2|Strategy,Multiplayer,Free to Play|2013|Valve
+Hades|Indie,Action,RPG|2020|Supergiant Games
+Hollow Knight|Indie,Adventure,Action|2017|Team Cherry
+Stardew Valley|Indie,Simulation|2016|ConcernedApe
+Forza Horizon 5|Racing,Open World,Multiplayer|2021|Playground Games
+Red Dead Redemption 2|Action,Open World,Adventure|2018|Rockstar Games
+Grand Theft Auto V|Action,Open World,Multiplayer|2013|Rockstar North
+Resident Evil 4|Horror,Action|2023|Capcom
+Baldur's Gate 3|RPG,Strategy|2023|Larian Studios
+Civilization VI|Strategy|2016|Firaxis Games
+Apex Legends|FPS,Multiplayer,Free to Play|2020|Respawn Entertainment
+Rocket League|Sports,Racing,Multiplayer|2015|Psyonix
+Euro Truck Simulator 2|Simulation|2012|SCS Software
+Portal 2|Adventure|2011|Valve
+Half-Life: Alyx|FPS,Adventure|2020|Valve
+Dead Cells|Indie,Action|2018|Motion Twin
+Hogwarts Legacy|RPG,Open World,Adventure|2023|Avalanche Software
+Sekiro: Shadows Die Twice|Action,Adventure|2019|FromSoftware
+DOOM Eternal|FPS,Action|2020|id Software
+Terraria|Indie,Adventure,Open World|2011|Re-Logic
+Fortnite|FPS,Multiplayer,Free to Play,Open World|2017|Epic Games
+Subnautica|Adventure,Open World,Simulation|2018|Unknown Worlds
+Phasmophobia|Horror,Multiplayer,Indie|2020|Kinetic Games
+Cities: Skylines|Simulation,Strategy|2015|Colossal Order
+Age of Empires II: Definitive Edition|Strategy|2019|Forgotten Empires
+Dark Souls III|RPG,Action|2016|FromSoftware
+Outlast|Horror,Indie|2013|Red Barrels
+Rainbow Six Siege|FPS,Multiplayer|2015|Ubisoft Montreal
+Assassin's Creed Valhalla|Action,RPG,Open World|2020|Ubisoft Montreal
+Assetto Corsa|Racing,Simulation|2014|Kunos Simulazioni
+Celeste|Indie,Adventure|2018|Maddy Makes Games
+Left 4 Dead 2|FPS,Horror,Multiplayer|2009|Valve
+Team Fortress 2|FPS,Multiplayer,Free to Play|2007|Valve
+Grand Theft Auto IV|Action,Open World|2008|Rockstar North
+Grand Theft Auto: San Andreas|Action,Open World|2004|Rockstar North
+Red Dead Redemption|Action,Open World,Adventure|2010|Rockstar San Diego
+Forza Horizon 4|Racing,Open World,Multiplayer|2018|Playground Games
+Forza Motorsport|Racing,Simulation,Multiplayer|2023|Turn 10 Studios
+Resident Evil 2|Horror,Action|2019|Capcom
+Resident Evil 3|Horror,Action|2020|Capcom
+Resident Evil Village|Horror,Action|2021|Capcom
+EA SPORTS FC 24|Sports,Multiplayer|2023|EA Sports
+eFootball|Sports,Multiplayer,Free to Play|2021|Konami
+Minecraft|Adventure,Open World,Multiplayer|2011|Mojang Studios
+God of War|Action,Adventure|2018|Santa Monica Studio
+Marvel's Spider-Man Remastered|Action,Open World,Adventure|2022|Insomniac Games
+Far Cry 6|FPS,Open World,Action|2021|Ubisoft Toronto
+Need for Speed Heat|Racing,Open World,Multiplayer|2019|Ghost Games
+F1 23|Racing,Sports,Simulation|2023|Codemasters
+Battlefield 2042|FPS,Multiplayer|2021|DICE
+Shadow of the Tomb Raider|Action,Adventure|2018|Eidos-Montreal
+Watch Dogs 2|Action,Open World,Adventure|2016|Ubisoft Montreal
+Call of Duty: Modern Warfare II|FPS,Multiplayer,Action|2022|Infinity Ward
+Assassin's Creed Odyssey|Action,RPG,Open World|2018|Ubisoft Quebec`.split("\n").map((l,i)=>{const p=l.split("|");return{id:i,t:p[0],g:p[1].split(","),y:+p[2],d:p[3]}});
+const CATS=["Action","Adventure","Racing","Sports","RPG","FPS","Simulation","Horror","Strategy","Multiplayer","Open World","Indie","Free to Play"];
+const IC={home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",discover:"M12 3a9 9 0 100 18 9 9 0 000-18zm3 6l-2 5-5 2 2-5z",all:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",library:"M5 3v18M10 3v18M15 5l4 15",favorites:"M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z",recent:"M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z",platforms:"M9 15l6-6M8 12l-2 2a3 3 0 004 4l2-2M16 12l2-2a3 3 0 00-4-4l-2 2",upload:"M12 16V4M7 9l5-5 5 5M4 20h16",downloads:"M12 4v12M7 11l5 5 5-5M4 20h16",settings:"M12 9a3 3 0 100 6 3 3 0 000-6zM4 12h2M18 12h2M12 4v2M12 18v2",profile:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6",steam:"M12 3a9 9 0 100 18 9 9 0 000-18zM8 14l3 1M15 10a2 2 0 100-.1",epic:"M6 3h12v14l-6 4-6-4zM9 8h6M9 12h4",ubisoft:"M12 3a9 9 0 100 18 9 9 0 000-18zM8 12a4 4 0 118 0",xbox:"M12 3a9 9 0 100 18 9 9 0 000-18zM8 8l8 8M16 8l-8 8",sessions:"M3 5h18v11H3zM8 20h8",storage:"M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zM4 12c0 2 16 2 16 0",help:"M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17v.5"};
+const NAV=[["home","Home"],["discover","Discover"],["all","All games"],["library","My library"],["favorites","Favorites"],["recent","Recently played"],["steam","Steam","Library sources"],["epic","Epic Games"],["ubisoft","Ubisoft"],["xbox","Xbox"],["sessions","Cloud sessions","My cloud"],["upload","Upload games"],["storage","Storage"],["settings","Settings","Account"],["profile","Profile"],["help","Help"]];
+var heroT,page3d=true;
+const st={q:"",cat:"",pg:0,yr:"",sort:"az",free:false,hi:0,fav:new Set(),files:[],cfg:{preset:"balanced",on:true,inten:60}};
+try{const s=JSON.parse(localStorage.getItem("goxo")||"null");if(s){Object.assign(st.cfg,s.cfg||{});st.fav=new Set(s.fav||[])}}catch(e){}
+const save=()=>{try{localStorage.setItem("goxo",JSON.stringify({cfg:st.cfg,fav:[...st.fav]}))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("s");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("s"),2600)}
+function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
+const cover=g=>{const h=hue(g.t);return `<div class="cv" style="background:linear-gradient(160deg,hsl(${h} 45% 22%),hsl(${(h+50)%360} 55% 8%))"><small>${g.y}</small>${esc(g.t)}</div>`};
+const card=g=>`<div class="card" data-g="${g.id}" tabindex="0">${cover(g)}<button class="fv ${st.fav.has(g.id)?"on":""}" data-fav="${g.id}" aria-label="Toggle favorite">&#9829;</button><div class="ov"><span class="tag">Cloud: not verified</span><div class="row" style="margin:0"><button class="btn o sm" data-g="${g.id}">Details</button></div></div><div class="ci"><i class="dot"></i>${esc(g.g[0])} &middot; ${g.y}</div></div>`;
+const row=(t,l,h)=>l.length?`<h2 style="border-left:3px solid hsl(${h} 80% 55%);padding-left:10px">${t} <span class="tag">${l.length}</span></h2><div class="rail">${l.slice(0,16).map(card).join("")}</div>`:"";
+const by=c=>G.filter(g=>g.g.includes(c));
+const HERO=["Red Dead Redemption 2","Cyberpunk 2077","Elden Ring","Forza Horizon 5","Resident Evil 4"].map(t=>G.findIndex(g=>g.t===t));
+function setHero(i){st.hi=i;const el=$("#hero");if(!el)return;const g=G[HERO[i]],h=hue(g.t);el.style.background=`linear-gradient(90deg,rgba(5,7,5,.92) 30%,rgba(5,7,5,.05)),radial-gradient(circle at 78% 40%,hsl(${h} 60% 26%),hsl(${(h+60)%360} 50% 6%))`;el.innerHTML=`<span class="tag">${g.g.join(" / ")}, ${g.y}</span><h1>${esc(g.t)}</h1><p>By ${esc(g.d)}. Cover art and description load from your metadata provider once API keys are added.</p><div class="row"><button class="btn" data-play="${g.id}">Play now</button><button class="btn o" data-g="${g.id}">More details</button></div><div class="dots">${HERO.map((_,j)=>`<button class="dt ${j===i?"on":""}" data-h="${j}" aria-label="Featured game ${j+1}"></button>`).join("")}</div>`}
+function HOME(){return `<div id="hero" class="hero"></div><h2>Recently played</h2><div class="pn">Nothing played yet. Sessions appear here once cloud play is connected.</div>`+row("New releases",G.filter(g=>g.y>=2022).sort((a,b)=>b.y-a.y),140)+row("Open world",by("Open World"),200)+row("Racing",by("Racing"),30)+row("Action",by("Action"),0)+row("Multiplayer",by("Multiplayer"),270)+row("Free to play",by("Free to Play"),90)}
+const plat=n=>`<h1>${n}</h1><p>Sign-in happens on ${n}'s own page. GOXO CLOUD never sees your password.</p><div class="pn">${["Account connected","Game owned","Game supported","Game installed","Cloud playable"].map(s=>`<div class="rw"><span>${s}</span><span class="tag">${s==="Account connected"?"No":"Unknown until connected"}</span></div>`).join("")}</div><div class="row"><button class="btn" data-n="${n}">Connect ${n}</button></div>`;
+const SESS=()=>`<h1>Cloud sessions</h1><div class="pn"><h2 style="margin:0 0 6px">No active session</h2><p style="margin:0">No GPU machine is connected, so FPS, latency and GPU details are not shown. They appear only when a real session reports them.</p></div><h2>Deployment checklist</h2><div class="pn">${[["GPU machine pool","Not configured"],["Session allocator API","Not configured"],["WebRTC streaming host","Not configured"],["TURN and STUN servers","Not configured"],["Keyboard, mouse and controller input","Needs the desktop client"]].map(r=>`<div class="rw"><span>${r[0]}</span><span class="tag">${r[1]}</span></div>`).join("")}</div>`;
+const STOR=()=>`<h1>Storage</h1><div class="pn">Usage and quota appear here once the backend reports them.</div><h2>Upload history</h2>`+(st.files.length?`<div class="pn">${st.files.map(f=>`<div class="rw"><span>${esc(f.name)}</span><span class="tag">Selected, not uploaded</span></div>`).join("")}</div>`:empty("No uploads","Select installers on the upload page.",`<button class="btn" data-go="upload">Upload games</button>`));
+const HELP=()=>`<h1>Help</h1><div class="pn"><dl><dt>/</dt><dd>Search games</dd><dt>[</dt><dd>Collapse or expand the sidebar</dd><dt>Enter</dt><dd>Open the focused game card</dd></dl></div>`;
+const grid=l=>l.length?`<div class="grid">${l.map(card).join("")}</div>`:`<div class="empty"><h2>No games match</h2><p style="margin:0 auto">Clear the search or pick another category.</p></div>`;
+const filt=()=>G.filter(g=>(!st.cat||g.g.includes(st.cat))&&(!st.yr||g.y==st.yr)&&(!st.free||g.g.includes("Free to Play"))&&g.t.toLowerCase().includes(st.q.toLowerCase())).sort((a,b)=>st.sort==="new"?b.y-a.y:st.sort==="old"?a.y-b.y:a.t.localeCompare(b.t));
+function res(){const l=filt(),n=Math.ceil(l.length/24),p=Math.min(st.pg,Math.max(n-1,0));return `<p>${l.length} of ${G.length} games</p>`+grid(l.slice(p*24,p*24+24))+(n>1?`<div class="chips">${Array.from({length:n},(_,i)=>`<button class="chip ${i===p?"on":""}" data-pg="${i}">${i+1}</button>`).join("")}</div>`:"")}
+function browse2(title){const ys=[...new Set(G.map(g=>g.y))].sort((a,b)=>b-a),f=st.cat?G.find(g=>g.g.includes(st.cat)):null;return `<h1>${title}</h1><div class="row" style="align-items:center"><input type="search" id="q" placeholder="Search ${G.length} games" value="${esc(st.q)}" aria-label="Search games"><select id="sy" aria-label="Release year"><option value="">Any year</option>${ys.map(y=>`<option ${st.yr==y?"selected":""}>${y}</option>`).join("")}</select><select id="ss" aria-label="Sort"><option value="az" ${st.sort==="az"?"selected":""}>A to Z</option><option value="new" ${st.sort==="new"?"selected":""}>Newest first</option><option value="old" ${st.sort==="old"?"selected":""}>Oldest first</option></select><label><input type="checkbox" id="fr" ${st.free?"checked":""}> Free to play</label></div><div class="chips">${["",...CATS].map(c=>`<button class="chip ${st.cat===c?"on":""}" data-c="${c}">${c||"All"}</button>`).join("")}</div>${f?`<div class="pn" style="margin-bottom:12px">Featured in ${st.cat}: <button class="btn o sm" data-g="${f.id}">${esc(f.t)}</button></div>`:""}<div id="res">${res()}</div>`}
+const empty=(h,t,b)=>`<div class="empty"><h2>${h}</h2><p style="margin:0 auto 14px">${t}</p>${b||""}</div>`;
+function browse(title){return browse2(title)}
+function _b(title){return `<h1>${title}</h1><input type="search" id="q" placeholder="Search ${G.length} demo titles" value="${esc(st.q)}" aria-label="Search games"><div class="chips">${["",...CATS].map(c=>`<button class="chip ${st.cat===c?"on":""}" data-c="${c}">${c||"All"}</button>`).join("")}</div><div id="res">${grid(filt())}</div>`}
+const V={
+home(){return HOME()},steam:()=>plat("Steam"),epic:()=>plat("Epic Games"),ubisoft:()=>plat("Ubisoft Connect"),xbox:()=>plat("Xbox"),sessions:()=>SESS(),storage:()=>STOR(),help:()=>HELP(),_old(){const f=G[0];return `<div class="hero"><span class="tag">Featured in this demo</span><h1>${esc(f.t)}</h1><p>${f.g.join(", ")} by ${esc(f.d)}.</p><div class="row"><button class="btn" data-g="0">View game</button><button class="btn o" data-go="discover">Browse catalog</button></div></div>
+<h2>New releases in the demo list</h2>${grid([...G].sort((a,b)=>b.y-a.y).slice(0,7))}<h2>Free to play</h2>${grid(G.filter(g=>g.g.includes("Free to Play")).slice(0,7))}`},
+discover:()=>browse("Discover"),all:()=>browse("All games"),
+library:()=>`<h1>My library</h1>`+empty("Your library is empty","Connect a platform or upload an installer. Games appear here once they are installed on a cloud machine.",`<button class="btn" data-go="platforms">Connect a platform</button>`),
+favorites(){const l=G.filter(g=>st.fav.has(g.id));return `<h1>Favorites</h1>`+(l.length?grid(l):empty("No favorites yet","Open a game and select Add to favorites.",`<button class="btn" data-go="discover">Find games</button>`))},
+recent:()=>`<h1>Recently played</h1>`+empty("Nothing played yet","Play history starts once cloud sessions are available.",""),
+platforms:()=>`<h1>Connected platforms</h1><p>Sign-in always happens on the platform's own page. GOXO CLOUD never sees your password. A connected account does not mean every game can run on a cloud server.</p><div class="two">${[["Steam","OpenID sign-in, then Steam Web API for owned games"],["Epic Games","OAuth through Epic Online Services"],["Ubisoft Connect","Needs partner access from Ubisoft"],["Xbox","Microsoft account OAuth and Xbox services"]].map(p=>`<div class="pn"><h2 style="margin:0 0 6px">${p[0]}</h2><p>${p[1]}</p><button class="btn o" data-n="${p[0]}">Connect</button></div>`).join("")}</div>`,
+upload:()=>`<h1>Upload games</h1><p>Installers are stored, never run on the app backend. They only run inside isolated cloud machines, and stay marked as installers until installed.</p><div class="pn"><input type="file" id="fi" multiple><div id="fl" style="margin-top:12px">${st.files.length?st.files.map(f=>`<div>${esc(f.name)} <span class="tag">${(f.size/1048576).toFixed(1)} MB, not uploaded (no backend)</span></div>`).join(""):"No file selected."}</div></div><h2>Storage</h2><div class="pn">Storage usage appears here once the backend is connected.</div>`,
+downloads:()=>`<h1>Downloads</h1>`+empty("No downloads","Installs on cloud machines and their progress will show here.",""),
+settings:()=>{const c=st.cfg;return `<h1>Settings</h1><div class="two"><div class="pn"><h2 style="margin-top:0">Graphics preset</h2><div class="chips">${["low","balanced","ultra"].map(p=>`<button class="chip ${c.preset===p?"on":""}" data-p="${p}">${p[0].toUpperCase()+p.slice(1)}</button>`).join("")}</div><p>Low draws one still frame. Balanced and Ultra animate. The 3D scene shows on Home only, and the app steps down on its own if frames drop.</p></div>
+<div class="pn"><h2 style="margin-top:0">3D background</h2><label><input type="checkbox" id="on" ${c.on?"checked":""}> Show 3D effects</label><p style="margin-top:12px">Animation intensity</p><input type="range" id="in" min="0" max="100" value="${c.inten}"></div>
+<div class="pn"><h2 style="margin-top:0">Streaming</h2><p>Resolution, frame rate, audio and controller options need a connected cloud backend.</p></div></div>`},
+profile:()=>`<h1>Profile</h1>`+empty("Not signed in","Accounts need the backend (authentication, roles, PostgreSQL). It is not connected in this preview.","")
+};
+function detail(id){const g=G[id];return `<button class="btn o" data-go="all">Back</button><div class="det" style="margin-top:16px">${cover(g)}<div style="flex:1;min-width:240px"><h1>${esc(g.t)}</h1><dl><dt>Genre</dt><dd>${g.g.join(", ")}</dd><dt>Developer</dt><dd>${esc(g.d)}</dd><dt>Release year</dt><dd>${g.y}</dd><dt>Ownership</dt><dd>Needs a licensed copy on a linked platform</dd><dt>Cloud compatibility</dt><dd>Unverified</dd></dl><p>Cover art, screenshots, description and publisher come from Steam, IGDB or RAWG once API keys are added.</p><div class="row"><button class="btn" data-play="${id}">Play</button><button class="btn o" data-fav="${id}">${st.fav.has(id)?"Remove from favorites":"Add to favorites"}</button></div></div></div>`}
+function route(){const h=(location.hash||"#home").slice(1);const m=h.match(/^game-(\d+)$/);let k=m?"all":(V[h]?h:"home");
+ $("#nav").innerHTML=`<button id="tg" aria-label="Collapse navigation">&#9776;</button>`+NAV.map(n=>(n[2]?`<div class="gp"><span>${n[2]}</span></div>`:"")+`<a href="#${n[0]}" class="${n[0]===k?"on":""}" title="${n[1]}"><svg viewBox="0 0 24 24"><path d="${IC[n[0]]}"/></svg><span>${n[1]}</span></a>`).join("");
+ const v=$("#view");clearInterval(heroT);v.innerHTML=m&&G[+m[1]]?detail(+m[1]):V[k]();v.scrollTop=0;page3d=k==="home"&&!m;if(page3d){setHero(st.hi);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)heroT=setInterval(()=>setHero((st.hi+1)%HERO.length),7000)}apply();
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)v.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"})}
+addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{const a=document.activeElement,typing=a&&/INPUT|SELECT/.test(a.tagName);if(e.key==="/"&&!typing){e.preventDefault();if(!$("#q"))location.hash="discover";setTimeout(()=>$("#q")&&$("#q").focus(),60)}if(e.key==="["&&!typing)$("#nav").classList.toggle("c");if(e.key==="Enter"&&a&&a.classList.contains("card"))location.hash="game-"+a.dataset.g});
+document.addEventListener("click",e=>{const t=e.target.closest("button,a,.card");if(!t)return;if(t.dataset.h!=null)setHero(+t.dataset.h);if(t.dataset.pg!=null){st.pg=+t.dataset.pg;$("#res").innerHTML=res()}
+ if(t.id==="tg")$("#nav").classList.toggle("c");
+ if(t.dataset.g!=null)location.hash="game-"+t.dataset.g;
+ if(t.dataset.go)location.hash=t.dataset.go;
+ if(t.dataset.c!==undefined){st.cat=t.dataset.c;st.pg=0;route()}
+ if(t.dataset.p){st.cfg.preset=t.dataset.p;save();apply();route()}
+ if(t.dataset.n)toast(t.dataset.n+" sign-in is not set up yet. It needs the backend and API credentials.");
+ if(t.dataset.play)toast("Cloud streaming is not connected. No session was started.");
+ if(t.dataset.fav!=null){const i=+t.dataset.fav;st.fav.has(i)?st.fav.delete(i):st.fav.add(i);save();document.querySelectorAll('.fv[data-fav="'+i+'"]').forEach(b=>b.classList.toggle("on",st.fav.has(i)));if(!t.classList.contains("fv"))route()}
+ if(t.dataset.w){const T=window.__TAURI__;if(T&&T.window){const w=T.window.getCurrentWindow();t.dataset.w==="min"?w.minimize():t.dataset.w==="max"?w.toggleMaximize():w.close()}else toast("Window controls only work in the desktop app.")}});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id==="q"||t.id==="sy"||t.id==="ss"||t.id==="fr"){if(t.id==="q")st.q=t.value;if(t.id==="sy")st.yr=t.value;if(t.id==="ss")st.sort=t.value;if(t.id==="fr")st.free=t.checked;st.pg=0;$("#res").innerHTML=res()}
+ if(t.id==="on"){st.cfg.on=t.checked;save();apply()}
+ if(t.id==="in"){st.cfg.inten=+t.value;save()}
+ if(t.id==="fi"){st.files=[...t.files];$("#fl").innerHTML=st.files.map(f=>`<div>${esc(f.name)} <span class="tag">${(f.size/1048576).toFixed(1)} MB, not uploaded (no backend)</span></div>`).join("")}});
+/* ---- 3D background ---- */
+const P={low:{n:200,pr:.7,fx:0},balanced:{n:700,pr:1,fx:1},ultra:{n:1500,pr:Math.min(devicePixelRatio||1,2),fx:2}};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let R,S,C,inst,core,rings=[],beams=[],L1,L2,pos=[],mx=0,my=0,run=false,slow=0,fr=0;
+const D=new THREE.Object3D();
+function init3d(){const T=THREE;try{R=new T.WebGLRenderer({canvas:$("#bg"),antialias:false,alpha:true})}catch(e){$("#bg").style.display="none";return false}
+ S=new T.Scene();S.fog=new T.FogExp2(0x050705,.04);C=new T.PerspectiveCamera(60,1,.1,100);C.position.z=14;
+ inst=new T.InstancedMesh(new T.OctahedronGeometry(.07),new T.MeshBasicMaterial({color:0x39ff6a}),1500);S.add(inst);
+ for(let i=0;i<1500;i++)pos.push({x:(Math.random()-.5)*34,y:(Math.random()-.5)*20,z:(Math.random()-.5)*30,s:.2+Math.random()*.6});
+ core=new T.Mesh(new T.IcosahedronGeometry(2.2,1),new T.MeshStandardMaterial({color:0x9aa39c,metalness:1,roughness:.28,flatShading:true}));core.position.set(7,-.5,-3);S.add(core);
+ const wf=new T.LineSegments(new T.EdgesGeometry(new T.IcosahedronGeometry(2.7,1)),new T.LineBasicMaterial({color:0x39ff6a,transparent:true,opacity:.35}));core.add(wf);
+ for(let i=0;i<3;i++){const r=new T.Mesh(new T.TorusGeometry(3.4+i*.7,.025,6,96),new T.MeshBasicMaterial({color:0x39ff6a,transparent:true,opacity:.55-i*.12}));r.rotation.set(1+i*.6,i*.9,0);core.add(r);rings.push(r)}
+ for(let i=0;i<3;i++){const b=new T.Mesh(new T.CylinderGeometry(.03,.03,50,6),new T.MeshBasicMaterial({color:0x39ff6a,transparent:true,opacity:.12,blending:T.AdditiveBlending,depthWrite:false}));b.position.set(-12+i*10,0,-8);b.rotation.z=.5;S.add(b);beams.push(b)}
+ S.add(new T.AmbientLight(0x223322,.6));L1=new T.PointLight(0x39ff6a,2.2,30);L2=new T.PointLight(0xd8e4dc,1.4,30);S.add(L1,L2);
+ addEventListener("resize",size);addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});size();return true}
+function size(){if(!R)return;R.setPixelRatio(P[st.cfg.preset].pr);R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
+function apply(){if(!R)return;size();const show=st.cfg.on&&page3d;$("#bg").style.display=show?"block":"none";const anim=show&&st.cfg.preset!=="low";if(anim&&!run){run=true;last=performance.now();requestAnimationFrame(loop)}if(!anim)run=false;if(show&&!anim){run=true;loop(performance.now());run=false}}
+let last=0,acc=0,cnt=0;
+function loop(t){if(!run)return;requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.1);last=t;
+ acc+=dt;cnt++;if(cnt===90){if(acc/90>.034&&st.cfg.preset!=="low"){st.cfg.preset=st.cfg.preset==="ultra"?"balanced":"low";size();toast("Frame rate dropped. Graphics lowered to "+st.cfg.preset+".")}acc=0;cnt=0}
+ const p=P[st.cfg.preset],k=(RM?.08:1)*st.cfg.inten/60,n=p.n;
+ inst.count=n;for(let i=0;i<n;i++){const o=pos[i];o.y+=o.s*dt*k*.6;if(o.y>10)o.y=-10;D.position.set(o.x,o.y,o.z);D.rotation.set(t*.0004*o.s,t*.0006*o.s,0);D.updateMatrix();inst.setMatrixAt(i,D.matrix)}inst.instanceMatrix.needsUpdate=true;
+ core.rotation.y+=dt*.15*k;core.rotation.x+=dt*.06*k;rings.forEach((r,i)=>{r.rotation.z+=dt*(.2+i*.1)*k});
+ beams.forEach((b,i)=>{b.visible=p.fx>0;b.rotation.z=.5+Math.sin(t*.0003*k+i*2)*.25});
+ L1.position.set(Math.sin(t*.0006*k)*9,3,4);L2.position.set(Math.cos(t*.0005*k)*9,-3,5);
+ const f=RM?0:1;C.position.x+=(mx*3*f-C.position.x)*.04;C.position.y+=(-my*2*f-C.position.y)*.04;C.lookAt(0,0,0);R.render(S,C)}
+route();
+if(typeof THREE!=="undefined"&&init3d())apply();else $("#bg").style.display="none";
+</script>
+</body>
+</html>
